@@ -1,0 +1,15 @@
+name: weavefolio-author-b
+services:
+  workbench:
+    build: .
+    image: weavefolio-inspection:author-b
+    init: true
+    network_mode: bridge
+    ports:
+      - "127.0.0.1:${WEAVEFOLIO_PORT:-8381}:8080"
+    environment:
+      WEAVEFOLIO_DATA: /data
+    volumes:
+      - survey-evidence:/data
+volumes:
+  survey-evidence:
