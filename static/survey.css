@@ -58,6 +58,16 @@ label > :is(input,select,textarea){display:block;margin-top:4px}
 .capture-button small,.spot-item small{display:block;color:var(--soft);font-size:10px;margin-top:3px}
 .capture-button[aria-pressed=true]{border-color:#6b96b5;background:#dfebf7}
 .spot-item{padding:6px;border-bottom:1px solid var(--line);font-size:12px}
+.spot-badge{display:inline-block;margin:3px 0;padding:2px 6px;border-radius:9px;font-size:10px;font-weight:650;border:1px solid var(--line)}
+.spot-full{background:#e0efe4;color:#2c6b4d;border-color:#9cc3ab}
+.spot-partial{background:#f6ead2;color:#8a5c17;border-color:#d9bd8c}
+.spot-deferred{background:#f1e4f2;color:#6c4a78;border-color:#cdb1d2}
+.spot-missing{background:#f6ddd7;color:#93382a;border-color:#dba89b}
+.spot-replay-warn{color:#93382a;font-weight:650}
+.spot-handoff{background:var(--foam);border:1px solid var(--line);border-radius:5px;padding:8px;margin:8px 0;font-size:11px;color:var(--soft)}
+.spot-handoff strong{display:block;color:var(--ink);font-size:11px;margin-bottom:3px}
+.spot-handoff small{display:block;margin-top:3px;line-height:1.4}
+#spot-contact{display:inline-block;margin-top:10px;padding:8px 10px;border:1px solid var(--accent);border-radius:4px;background:var(--foam);font-weight:650}
 .centre{min-width:0;background:var(--page);padding:0 18px 25px}
 .tabs{display:flex;gap:7px;padding:14px 0 9px;border-bottom:1px solid var(--line)}
 .tabs button{background:transparent;border-color:transparent;color:var(--soft)}

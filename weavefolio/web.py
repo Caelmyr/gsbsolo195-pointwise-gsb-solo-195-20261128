@@ -21,7 +21,7 @@ from .operations import TOOLS, compute, known_operation, reproduce
 from .colour import inspect_point
 from .render import LAYERS, PALETTES, inspection_view, png_bytes, result_image
 from .reviews import change_status, review_directory
-from .spot_sheet import contact_sheet, replay_spots
+from .spot_sheet import build_handoff, handover_sheet, replay_spots
 from .store import BrokenEvidence, MissingRecord, StaleRecord, WorkspaceStore
 from .values import InputError, boolean, integer, mapping, sequence, text_value
 
@@ -334,8 +334,14 @@ def create_app(data_root=None):
     def spot_sheet(capture_id):
         capture = store.find_capture(capture_id)
         spots = store.spot_readings(capture_id)
-        data = contact_sheet(store.load_frame(capture), spots, request.args.get("radius", 12))
-        return download(data, "image/png", "weavefolio-spot-sheet.png")
+        data, _ = handover_sheet(store.load_frame(capture), spots)
+        return download(data, "image/png", "weavefolio-handover-spot-sheet.png")
+
+    @app.get("/api/captures/<capture_id>/spot-sheet.json")
+    def spot_sheet_manifest(capture_id):
+        capture = store.find_capture(capture_id)
+        spots = store.spot_readings(capture_id)
+        return jsonify(build_handoff(store.load_frame(capture), spots))
 
     @app.get("/api/captures/<capture_id>/spots/replay")
     def spot_replay(capture_id):

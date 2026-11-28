@@ -242,20 +242,49 @@ async function readNativePoint(item,mark) {
   element("point-reading").textContent = "Pixel " + mark.join(", ") + " · " + (observed.centre_rgb === null ? "Unmeasured" : "RGB " + observed.centre_rgb.join(" / "));
   element("save-spot").disabled = !observed.valid;
 }
+const spotStatus = {
+  full_texture:["Full 11×11","spot-full"],
+  partial_texture:["Partial solid","spot-partial"],
+  deferred:["Deferred","spot-deferred"],
+  true_missing:["True missing","spot-missing"],
+};
 async function listSpots() {
   const item = state.current;
   if (!item) {
     element("spots").replaceChildren();
+    element("spot-handoff").hidden = true;
     return;
   }
-  const data = await fetchJSON(capURL(item.id,"spots"));
+  const [data, handoff] = await Promise.all([
+    fetchJSON(capURL(item.id,"spots")),
+    fetchJSON(capURL(item.id,"spot-sheet.json")).catch(() => null),
+  ]);
   if (state.current?.id !== item.id) return;
   state.spots = data.spots;
   const sheet = element("spot-contact");
   sheet.hidden = !state.spots.length;
   sheet.href = capURL(item.id,"spot-sheet.png");
+  const hand = element("spot-handoff");
+  if (!handoff) return;
+  hand.hidden = !state.spots.length;
+  if (handoff) {
+    const c = handoff.counts;
+    hand.replaceChildren(
+      make("strong", `Handover: ${c.delivered}/${handoff.spots.length} delivered · ${c.positions_used}/${c.total_positions} positions`),
+      make("small", `Full ${c.full_texture} · partial ${c.partial_texture} · deferred ${c.deferred} · true missing ${c.true_missing} · replay ${c.replay_all_match ? "matches" : "DIFFERS"}`),
+      make("small", handoff.selection_policy),
+    );
+  }
+  const byId = new Map((handoff?.spots || []).map(row => [row.id,row]));
   element("spots").replaceChildren(...data.spots.map(spot => {
     const marker = make("div", spot.title, "spot-item");
+    const handoffRow = byId.get(spot.id);
+    if (handoffRow) {
+      const [label, cls] = spotStatus[handoffRow.category] || [handoffRow.category,"spot-deferred"];
+      const badge = make("span", `${label} · ${handoffRow.complete_window}×${handoffRow.complete_window} · ${handoffRow.slot || "no slot"}`, "spot-badge " + cls);
+      marker.append(badge);
+      if (!handoffRow.replay_matches) marker.append(make("small","Re-read differs from the saved reading.","spot-replay-warn"));
+    }
     marker.append(make("small", spot.x + ", " + spot.y + " · " + "RGB " + valueLabel(spot.observed.median_rgb)));
     return marker;
   }));
