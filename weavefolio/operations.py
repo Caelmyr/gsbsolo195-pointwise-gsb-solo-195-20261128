@@ -32,7 +32,8 @@ class Operation:
 
 TOOLS = OrderedDict([
     ("mount-ledger", Operation("Warp mount ledger", "Frame mounting", 1, 1, "line", frame_receipt.mount_ledger,
-                              {"worksheet_label":"Warp register","gauge_green_gap":60}, "selection", "displacement ticks")),
+                              {"worksheet_label":"Warp register","gauge_green_gap":60,
+                               "mount_setting":"spread","trim_limit":""}, "selection", "displacement ticks")),
     ("bridge-receipt", Operation("Bridge scale receipt", "Frame mounting", 1, 1, "none", frame_receipt.bridge_receipt,
                                     {}, "selection", "displacement ticks")),
     ("gauge-row", Operation("Native woven scale row", "Frame mounting", 1, 1, "line", frame_receipt.native_gauge_row,

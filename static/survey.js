@@ -17,6 +17,19 @@ const labels = {
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
   magenta_floor:"Copper tone colour cue", cyan_floor:"Cyan contrast", threshold_margin:"Cue ambiguity",
   minimum_clearance_mm:"Minimum image margin (mm)", maximum_blue_trace_cue:"Maximum blue trace cue",
+  mount_setting:"Mounting setting", trim_limit:"Protective trim limit for clamp B",
+  usable_opening:"Usable opening (ticks)", mounting_setting:"Mounting setting",
+  protective_trim_limit:"Protective trim limit", reachable_mountings:"Reachable mountings",
+  archived_opening:"Archived opening (ticks)", bridge_agreement:"Bridge agreement",
+  possible_mountings:"Possible mountings", observed_bridge_count:"Observed bridge scales",
+  total_bridge_displacement:"Total bridge displacement", mean_bridge_displacement:"Mean bridge displacement",
+  clamp:"Clamp", original:"Original tick", limit_low:"Original lower limit", limit_high:"Original upper limit",
+  chosen:"Chosen tick", observed_ticks:"Observed ticks", missing:"Not read", original_x:"Original row",
+  possible_count:"Possible clamp groups", missing_bridges:"Unread bridge scales",
+  observed_routes:"Measured route directions", original_positions:"Original clamp positions",
+  archived_positions:"Archived clamp positions", A_via_B_to_C:"A via B to C (ticks)",
+  A_via_D_to_C:"A via D to C (ticks)", routes_agree:"Both routes agree",
+  bridge:"Bridge scale", A:"Clamp A", B:"Clamp B", C:"Clamp C", D:"Clamp D",
 };
 const palettes = {
   relief:"linear-gradient(90deg,#1a2632,#315856,#769071,#d2bd83,#fcf0ca)",
@@ -262,14 +275,19 @@ async function listSpots() {
 }
 function configureField(key, initial) {
   const label = make("label", itemLabel(key), "field");
-  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes)};
+  const options = {
+    descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"],
+    palette:Object.keys(palettes), mount_setting:["spread","protect"],
+  };
+  const names = {spread:"Spread (maximum opening)", protect:"Weave protection (B at trim limit)"};
   const entry = options[key] ? make("select") : make("input");
-  if (options[key]) entry.append(...options[key].map(value => option(value,value)));
-  if (typeof initial === "number") {
+  if (options[key]) entry.append(...options[key].map(value => option(value,names[value] || value)));
+  if (typeof initial === "number" || key === "trim_limit") {
     entry.type = "number";
     entry.step = "any";
   }
   entry.value = initial;
+  if (key === "trim_limit") entry.placeholder = "Trim limit tick for clamp B";
   entry.dataset.parameter = key;
   label.append(entry);
   return label;
@@ -352,10 +370,17 @@ function configureControlPatches(example) {
 
 const savedInput = {
   "bridge-receipt": {source:"mount-ledger", parameter:"mount_finding", label:"Saved warp register",
-    readout:guide => guide.worksheet_label + " · " + Object.values(guide.stop_values).filter(x => x !== null).length + " gauges"},
+    readout:guide => guide.worksheet_label + " · " + mountReadout(guide)},
   "paper-repeat": {source:"paper-ledger", parameter:"paper_finding", label:"Saved fabric stock",
     readout:guide => guide.bounds_xyxy.join(", ")},
 };
+
+function mountReadout(guide) {
+  const mount = guide.mount;
+  if (!mount) return Object.values(guide.stop_values).filter(x => x !== null).length + " gauges";
+  const opening = mount.opening === null ? "no opening" : mount.opening + " tick opening";
+  return mount.setting_label + " · " + opening;
+}
 
 function updateSavedOriginalField() {
   const config = savedInput[operation()];
