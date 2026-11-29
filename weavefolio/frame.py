@@ -41,7 +41,7 @@ class Scene:
             orientation=member(fields.get("orientation", "unrecorded"), DIRECTIONS, "Image orientation"),
             light_mode=member(fields.get("light_mode", "unrecorded"), CONDITIONS, "Illumination setup"),
             specimen_kind=member(fields.get("specimen_kind", "unrecorded"),
-                               ("mount-register","bridge-receipt","fabric-stock","unrecorded"),"Specimen kind"),
+                               ("mount-register","bridge-receipt","fabric-stock","braid-card","unrecorded"),"Specimen kind"),
             specimen_part=member(fields.get("specimen_part", "unrecorded"),
                               ("woven-field","paper-patch","whole-specimen","unrecorded"),"Inspection area"),
             mm_per_pixel=value_range(fields.get("mm_per_pixel", 0.012), "Scale in millimetres per pixel", 0.001, 10),

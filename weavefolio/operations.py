@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, frame_receipt, fabric_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
+from . import colour, colour_change, cover, contours, inlets, lineaments, frame_receipt, fabric_stock, braid_order, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -49,6 +49,10 @@ TOOLS = OrderedDict([
                                {"cell_px":14}, "selection", "Lab lightness")),
     ("paper-change", Operation("Paired fabric stock change", "Fabric stock", 2, 2, "polygon", fabric_stock.paper_change,
                                 {"paper_change_limit":.09}, "selection", "linear light difference")),
+    ("braid-order", Operation("Three-strand braid copy order", "Fabric stock", 1, 1, "none", braid_order.braid_order,
+                               {}, "selection", "B3 braid step")),
+    ("braid-receipt", Operation("Three-strand braid copy receipt", "Fabric stock", 1, 1, "none", braid_order.braid_receipt,
+                                 {}, "selection", "B3 receipt decision")),
     ("transect", Operation("Cross-boundary profile", "Inspection scan", 1, 1, "line", transects.transect,
                           {"spacing_mm": .012, "half_width_mm": .024, "blue_trace_threshold": .02, "min_change": .019}, "edge", "relative cue")),
     ("boundary-compare", Operation("Compare boundary transects", "Inspection scan", 2, 2, "line", transects.boundary_difference,

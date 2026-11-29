@@ -5,6 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .frame import Frame, Scene
+from .braid_card import braid_demo_frame
 
 
 WIDTH, HEIGHT = 466, 288
@@ -68,4 +69,6 @@ def survey_frames():
             "notes": "Procedural frame and bridge-scale marks with separate acquisition support.",
         }, synthetic=True)
         frames.append(Frame(gauge_photo(index), native, scene))
+    braid_frame, _, _, _ = braid_demo_frame(when + timedelta(minutes=30))
+    frames.append(braid_frame)
     return frames

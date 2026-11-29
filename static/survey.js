@@ -17,6 +17,7 @@ const labels = {
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
   magenta_floor:"Copper tone colour cue", cyan_floor:"Cyan contrast", threshold_margin:"Cue ambiguity",
   minimum_clearance_mm:"Minimum image margin (mm)", maximum_blue_trace_cue:"Maximum blue trace cue",
+  braid_top_y:"First braid row (y)", braid_row_pitch:"Braid row pitch (px)", braid_rows:"Braid row count", pin_x:"Green pin column (x)",
 };
 const palettes = {
   relief:"linear-gradient(90deg,#1a2632,#315856,#769071,#d2bd83,#fcf0ca)",
@@ -290,6 +291,8 @@ function updateFields() {
     "gauge-row":"Mark both ends of an original native gauge row.",
     "paper-ledger":"Mark two corners of the original coating patch.",
     "paper-repeat":"Choose a saved paper patch or mark another area.",
+    "braid-order":"Read the original braid card: old braid on the left, pinned eye board on the right.",
+    "braid-receipt":"Choose the saved braid order, then read the separately photographed returned braid.",
   }[operation()] || instructions[tool.drawing];
   element("parameter-fields").replaceChildren(...Object.entries(tool.defaults).map(([field, value]) => configureField(field,value)));
   element("advanced").value = "";
@@ -355,6 +358,9 @@ const savedInput = {
     readout:guide => guide.worksheet_label + " · " + Object.values(guide.stop_values).filter(x => x !== null).length + " gauges"},
   "paper-repeat": {source:"paper-ledger", parameter:"paper_finding", label:"Saved fabric stock",
     readout:guide => guide.bounds_xyxy.join(", ")},
+  "braid-receipt": {source:"braid-order", parameter:"braid_order", label:"Saved braid order", attach:"report", required:true,
+    readout:guide => (guide.planned_word || []).length + " pinned crossings · " +
+      (guide.statistics?.flowers_retained ?? 0) + "/" + (guide.statistics?.flower_eyes ?? 0) + " flowers"},
 };
 
 function updateSavedOriginalField() {
@@ -365,10 +371,12 @@ function updateSavedOriginalField() {
   element("saved-original-label").textContent = config.label;
   const select = element("saved-original");
   const previous = select.value;
-  const available = state.results.filter(item => item.operation === config.source && item.report.guidance);
-  select.replaceChildren(option("", config.pairOriginal ? "Choose a saved ledger" : "Use the current outline"), ...available.map(item =>
-    option(item.id, item.report.captures[0].name + " · " + config.readout(item.report.guidance))
-  ));
+  const available = state.results.filter(item => item.operation === config.source &&
+    (config.attach === "report" ? item.report : item.report.guidance));
+  select.replaceChildren(option("", config.pairOriginal ? "Choose a saved ledger" : "Use the current outline"), ...available.map(item => {
+    const payload = config.attach === "report" ? item.report : item.report.guidance;
+    return option(item.id, item.report.captures[0].name + " · " + config.readout(payload));
+  }));
   if (available.some(item => item.id === previous)) select.value = previous;
 }
 
@@ -378,9 +386,18 @@ function useSavedOriginal(params) {
   if (!config || !id) return;
   const item = state.results.find(result => result.id === id && result.operation === config.source);
   const source = state.captures.find(capture => capture.id === item?.captures[0]);
-  const guide = item?.report.guidance;
   const current = state.current;
-  if (!source || !guide || guide.grid[0] !== current.height || guide.grid[1] !== current.width
+  if (!source || !item) {
+    throw new Error("Choose a valid saved finding.");
+  }
+  if (config.attach === "report") {
+    // The receipt compares a fresh photograph against the full saved order;
+    // the saved order's own capture stays out of the measurement inputs.
+    params[config.parameter] = item.report;
+    return;
+  }
+  const guide = item.report.guidance;
+  if (!guide || guide.grid[0] !== current.height || guide.grid[1] !== current.width
       || Math.abs(source.measurement.mm_per_pixel/current.measurement.mm_per_pixel-1) > .005
       || source.measurement.orientation !== current.measurement.orientation) {
     throw new Error("Choose a repeat on the same detector grid, pixel spacing and orientation.");
@@ -416,8 +433,12 @@ function inputForMeasurement(save) {
     else if (tool.drawing !== "none") params.points = state.points;
   }
   if (savedInput[operation()]) {
+    const config = savedInput[operation()];
+    if (config.required && !element("saved-original").value) {
+      throw new Error("Choose the " + config.label.toLowerCase() + " first.");
+    }
     const original = useSavedOriginal(params);
-    if (savedInput[operation()].pairOriginal) {
+    if (config.pairOriginal) {
       if (!original) throw new Error("Choose a saved result with its original input.");
       captures.push(original);
     }
