@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from . import colour, colour_change, cover, contours, inlets, lineaments, frame_receipt, fabric_stock, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
+from . import colour, colour_change, cover, contours, inlets, lineaments, frame_receipt, fabric_stock, clamp_dye, mosaic, patch_grid, native_check, objects, optical_quality, quality, reflectance, registration, render, routes, scale, texture, transects
 from .store import hash_data, json_text
 from .values import InputError, mapping, record_id, sequence
 
@@ -49,6 +49,10 @@ TOOLS = OrderedDict([
                                {"cell_px":14}, "selection", "Lab lightness")),
     ("paper-change", Operation("Paired fabric stock change", "Fabric stock", 2, 2, "polygon", fabric_stock.paper_change,
                                 {"paper_change_limit":.09}, "selection", "linear light difference")),
+    ("clamp-dye-order", Operation("Folded square-clamp dye order", "Fabric stock", 1, 1, "none", clamp_dye.clamp_dye_order,
+                                  {"cell_px":8,"white_light_floor":65.,"wear_preference":"balanced"}, "selection", "dye cells")),
+    ("clamp-dye-repeat", Operation("Folded clamp dye repeat check", "Fabric stock", 2, 2, "none", clamp_dye.clamp_dye_repeat,
+                                   {"rack_clamp_count":1}, "selection", "dye cells")),
     ("transect", Operation("Cross-boundary profile", "Inspection scan", 1, 1, "line", transects.transect,
                           {"spacing_mm": .012, "half_width_mm": .024, "blue_trace_threshold": .02, "min_change": .019}, "edge", "relative cue")),
     ("boundary-compare", Operation("Compare boundary transects", "Inspection scan", 2, 2, "line", transects.boundary_difference,

@@ -11,7 +11,8 @@ const labels = {
   overlap_difference:"Overlap light difference", dark_limit:"Maximum groove light",
   mass_code_zero:"Mass indicator zero", mass_code_step:"Mass code per gram", clip_mass:"Clip weight in grams", green_gap:"Live mark channel margin", plate_light_floor:"Plate light floor", plate_change_limit:"Plate light change", dark_floor:"Dark plate mark limit", band_px:"Plate band depth",
   gap_ceiling:"Dark gap light threshold",
-  cell_px:"Section cell size (px)", rim_px:"Optical border width (px)", minimum_light:"Minimum original light",
+  cell_px:"Pattern cell size (px)", white_light_floor:"White flower Lab lightness floor",
+  wear_preference:"Wear preference for extra white", rack_clamp_count:"Clamps counted on teardown rack",
   descriptor:"Image cue", radius:"Sampling radius (px)", gain_limit:"Maximum channel gain",
   max_conflict:"Maximum luminance difference", delta_light:"Luminance change limit",
   footprint_px:"Search footprint (px)", minimum_pixels:"Minimum pixels", reference_area_mm2:"Known area (mm²)",
@@ -262,7 +263,10 @@ async function listSpots() {
 }
 function configureField(key, initial) {
   const label = make("label", itemLabel(key), "field");
-  const options = {descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes)};
+  const options = {
+    descriptor:["blue_trace","copper_tone","shade"], model:["translation","rigid","affine"], palette:Object.keys(palettes),
+    wear_preference:["balanced","collar","knot","fewest-clamps","fewest-extra-white"],
+  };
   const entry = options[key] ? make("select") : make("input");
   if (options[key]) entry.append(...options[key].map(value => option(value,value)));
   if (typeof initial === "number") {
@@ -290,6 +294,8 @@ function updateFields() {
     "gauge-row":"Mark both ends of an original native gauge row.",
     "paper-ledger":"Mark two corners of the original coating patch.",
     "paper-repeat":"Choose a saved paper patch or mark another area.",
+    "clamp-dye-order":"No marks needed: the whole upright grid is read as eight-pixel pattern cells and the fold-and-clamp orders are enumerated.",
+    "clamp-dye-repeat":"Pick the saved dye order as the saved original, then choose the actual opened scarf capture and enter the rack clamp count.",
   }[operation()] || instructions[tool.drawing];
   element("parameter-fields").replaceChildren(...Object.entries(tool.defaults).map(([field, value]) => configureField(field,value)));
   element("advanced").value = "";
@@ -304,6 +310,7 @@ function updateFields() {
     "gauge-row":{points:[[116,161],[355,161]],row:161},
     "paper-ledger":{points:[[286,67],[398,97]]},
     "paper-repeat":{points:[[286,67],[398,97]]},
+    "clamp-dye-order":{cell_px:8,white_light_floor:65,wear_preference:"balanced"},
   };
   element("advanced").placeholder = JSON.stringify(examples[operation()] || {});
   configureControlPatches(state.current?.measurement.synthetic && examples[operation()]);
@@ -355,6 +362,8 @@ const savedInput = {
     readout:guide => guide.worksheet_label + " · " + Object.values(guide.stop_values).filter(x => x !== null).length + " gauges"},
   "paper-repeat": {source:"paper-ledger", parameter:"paper_finding", label:"Saved fabric stock",
     readout:guide => guide.bounds_xyxy.join(", ")},
+  "clamp-dye-repeat": {source:"clamp-dye-order", parameter:"clamp_finding", label:"Saved dye order",
+    readout:guide => guide.clamp_count + " clamps · " + guide.extra_white_count + " extra white · " + guide.folds.length + " fold(s)"},
 };
 
 function updateSavedOriginalField() {
