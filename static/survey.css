@@ -40,9 +40,11 @@ label > :is(input,select,textarea){display:block;margin-top:4px}
 .survey-picker{display:flex;align-items:center;gap:8px;min-width:0}
 .survey-picker label{color:#eee0f1}
 .survey-picker select{max-width:34vw}
-.mast-actions{margin-left:auto;display:flex;gap:7px}
+.mast-actions{margin-left:auto;display:flex;gap:7px;align-items:center}
 .mast-actions .primary{background:#9ad8da;border-color:#9ad8da;color:#312b4a}
 .mast-actions .primary:hover:not(:disabled){background:#8acfda}
+.bench-entry{padding:8px 12px;border:1px solid #8d8472;border-radius:4px;color:#fff9e7;background:#33402f;font-size:13px}
+.bench-entry:hover{text-decoration:none;background:#3e4f38}
 .workspace{display:grid;grid-template-columns:minmax(180px,225px) minmax(380px,1fr) minmax(235px,280px);min-height:calc(100vh - 68px)}
 .capture-rail,.tool-rail{background:var(--paper);padding:19px 14px}
 .capture-rail{border-right:1px solid var(--line)}

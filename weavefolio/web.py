@@ -23,6 +23,9 @@ from .render import LAYERS, PALETTES, inspection_view, png_bytes, result_image
 from .reviews import change_status, review_directory
 from .spot_sheet import contact_sheet, replay_spots
 from .store import BrokenEvidence, MissingRecord, StaleRecord, WorkspaceStore
+from .transfer_bench import (
+    knitout_for_plan, plan_transfers, read_proofing_card, sample_card_image, verify_knitout,
+)
 from .values import InputError, boolean, integer, mapping, sequence, text_value
 
 
@@ -105,6 +108,54 @@ def create_app(data_root=None):
     @app.get("/health")
     def health():
         return jsonify(status="ready", service="weavefolio")
+
+    @app.get("/transfer-bench")
+    def transfer_bench_page():
+        return app.send_static_file("transfer.html")
+
+    @app.get("/api/transfer-bench/sample-card.png")
+    def transfer_sample_card():
+        response = make_response(sample_card_image())
+        response.mimetype = "image/png"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
+    @app.post("/api/transfer-bench/read-card")
+    def transfer_read_card():
+        card = field("card", "a transfer proofing card PNG", required=True)
+        return jsonify(read_proofing_card(card.read()))
+
+    @app.post("/api/transfer-bench/plan")
+    def transfer_plan():
+        data = payload()
+        capacities = sequence(data.get("capacities", []), "Gauge capacities", 6, 6)
+        chips = sequence(data.get("chips", []), "Colour chips", 7, 7)
+        capacities = [integer(value, "Segment gauge capacity", 0, 12) for value in capacities]
+        chip_targets = []
+        for needle, wanted in enumerate(chips):
+            items = sequence(wanted, f"Chip at front needle {needle}", 0, 7)
+            chip_targets.append([integer(value, f"Wanted loop at front needle {needle}", 0, 6)
+                                 for value in items])
+        plan = plan_transfers(capacities, chip_targets)
+        if plan is None:
+            return jsonify({"feasible": False,
+                            "error": "No safe transfer sequence keeps the old yarn within every "
+                                     "measured segment span for this order."})
+        return jsonify({"feasible": True, "plan": plan, "knitout": knitout_for_plan(plan)})
+
+    @app.post("/api/transfer-bench/verify")
+    def transfer_verify():
+        data = payload()
+        capacities = sequence(data.get("capacities", []), "Gauge capacities", 6, 6)
+        capacities = [integer(value, "Segment gauge capacity", 0, 12) for value in capacities]
+        chips = sequence(data.get("chips", []), "Colour chips", 7, 7)
+        chip_targets = []
+        for needle, wanted in enumerate(chips):
+            items = sequence(wanted, f"Chip at front needle {needle}", 0, 7)
+            chip_targets.append([integer(value, f"Wanted loop at front needle {needle}", 0, 6)
+                                 for value in items])
+        knitout = text_value(data.get("knitout", ""), "knitout file text", 20000)
+        return jsonify(verify_knitout(knitout, capacities, chip_targets))
 
     @app.get("/api/tools")
     def tools():

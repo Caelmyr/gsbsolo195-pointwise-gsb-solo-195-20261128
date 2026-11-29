@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>WeaveFolio · 横机移圈打样台</title>
+  <link rel="stylesheet" href="/assets/survey.css">
+  <link rel="stylesheet" href="/assets/transfer.css">
+  <script src="/assets/transfer.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="/"><span class="logo" aria-hidden="true"></span>WeaveFolio</a>
+    <div class="bench-title">
+      <h1>横机移圈打样台</h1>
+      <span>七色活目袖口原片 · rack 0,+2,−1,0 · xfer 段核验</span>
+    </div>
+    <div class="mast-actions"><a class="nav-link" href="/">返回织物台账</a></div>
+  </header>
+  <main class="bench">
+    <section class="panel card-panel">
+      <h2>1 · 原片量卡</h2>
+      <p class="hint">读取七只活目色、六段旧纱实点余量和两枚色签；也可先载入标准样卡。</p>
+      <div class="card-actions">
+        <label class="file-btn">上传量卡 PNG
+          <input id="card-file" type="file" accept=".png,image/png" hidden>
+        </label>
+        <button id="sample-card">载入标准样卡</button>
+      </div>
+      <div class="card-stage">
+        <img id="card-image" alt="移圈打样量卡">
+      </div>
+      <div id="card-readout" class="readout" hidden>
+        <h3>活目原色（前针 f0–f6）</h3>
+        <div id="loop-swatches" class="swatch-row"></div>
+        <h3>各段旧纱允许横距（实点格数）</h3>
+        <div id="capacity-row" class="capacity-row"></div>
+        <h3>色签（每前针两枚）</h3>
+        <div id="chip-row" class="chip-row"></div>
+        <p id="card-warning" class="warn" hidden></p>
+      </div>
+    </section>
+
+    <section class="panel plan-panel">
+      <h2>2 · 开单与 knitout</h2>
+      <p class="hint">在实测余量内求移圈单：优先多保色签，再求最少移圈；输出带 <code>;!knitout-2</code> 头的 rack/xfer 段。</p>
+      <div class="plan-actions">
+        <button id="make-plan" class="primary" disabled>开下一横列绞花单</button>
+        <button id="download-knitout" disabled>下载 knitout</button>
+      </div>
+      <div id="plan-summary" class="plan-summary" hidden></div>
+      <h3>实际移法（按停档）</h3>
+      <div id="move-timeline" class="timeline"></div>
+      <h3>末针色序与所保色签</h3>
+      <div id="final-row" class="final-row"></div>
+      <h3>knitout 移圈段</h3>
+      <textarea id="knitout-text" rows="12" spellcheck="false" placeholder=";!knitout-2"></textarea>
+    </section>
+
+    <section class="panel verify-panel">
+      <h2>3 · 复开旧单核验</h2>
+      <p class="hint">贴上别家给的文件，逐令检查能否安全跑完、是否做到本单色签；终针图相同也会查中途扯断。</p>
+      <div class="plan-actions">
+        <label class="file-btn">载入 .k 文件
+          <input id="knitout-file" type="file" accept=".k,.knitout,.txt,text/plain" hidden>
+        </label>
+        <button id="verify-btn" class="primary" disabled>逐令核验</button>
+      </div>
+      <div id="verify-result" class="verify-result" hidden></div>
+      <h3>逐令执行轨迹</h3>
+      <div id="verify-timeline" class="timeline"></div>
+    </section>
+  </main>
+</body>
+</html>
