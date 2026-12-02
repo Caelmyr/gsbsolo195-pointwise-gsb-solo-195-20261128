@@ -1,0 +1,115 @@
+{
+  "task": "gsb_solo_195_19",
+  "canvas": {
+    "width": 64,
+    "height": 64,
+    "mode": "L",
+    "channels": 1
+  },
+  "old_scan": {
+    "warp_anchor_xy": [
+      16,
+      8
+    ],
+    "warp_direction": "+x",
+    "weft_anchor_xy": [
+      8,
+      16
+    ],
+    "weft_direction": "+y",
+    "samples": 16,
+    "stage_pitch_cells": 4,
+    "jth_stage_coordinate": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60
+    ],
+    "warp_candidates": [
+      "1/16",
+      "3/16"
+    ],
+    "weft_candidates": [
+      "1/20",
+      "1/5"
+    ],
+    "rendered_with_warp": "1/16 (codes identical to 3/16 at s=4j)",
+    "rendered_with_weft": "1/20 (codes identical to 1/5 at s=4j)",
+    "code_rule": "round_half_up(128 + 64*cos(2*pi*f*s))"
+  },
+  "fixed_guide_window": {
+    "top_left_xy": [
+      17,
+      18
+    ],
+    "bottom_right_xy": [
+      51,
+      51
+    ],
+    "note": "independent fixed engraving; spectrum reference only"
+  },
+  "support_mask": {
+    "file": "support_mask.png",
+    "threshold": "pixel>=128 supported"
+  },
+  "commitment": {
+    "warp_steps": 0,
+    "weft_steps": 100,
+    "step_unit_stage_cells": 0.01,
+    "warp_shift_stage_cells": 0.0,
+    "weft_shift_stage_cells": 1.0,
+    "total_steps": 100,
+    "total_step_limit": 100,
+    "protected_axis": "weft",
+    "basis": "exhaustive region audit: no shift guarantees both; weft max gap 41.09 > warp 34.64"
+  },
+  "return_scan": {
+    "stage_marker_warp_xy": [
+      4,
+      4
+    ],
+    "stage_code_warp": 0,
+    "stage_marker_weft_xy": [
+      8,
+      4
+    ],
+    "stage_code_weft": 100,
+    "first_cell_warp_xy": [
+      16,
+      8
+    ],
+    "first_cell_weft_xy": [
+      8,
+      16
+    ],
+    "s_warp": 0.0,
+    "s_weft": 1.0,
+    "truth_warp_freq": 0.0625,
+    "truth_weft_freq": 0.2,
+    "shared_b": 3,
+    "warp_curve_unrounded": 192.0,
+    "weft_curve_unrounded": 147.77708763999664,
+    "warp_code_written": 195,
+    "weft_code_written": 151,
+    "warp_residual_vs_band": 0.0,
+    "weft_residual_vs_band": 0.22291236000336312
+  },
+  "files": [
+    "old_scan.png",
+    "support_mask.png",
+    "return_scan.png",
+    "manifest.json"
+  ]
+}

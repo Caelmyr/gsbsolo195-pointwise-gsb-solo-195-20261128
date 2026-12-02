@@ -1,0 +1,693 @@
+{
+  "commitment": {
+    "warp_steps": 0,
+    "weft_steps": 100,
+    "step_unit_stage_cells": 0.01,
+    "warp_shift_stage_cells": 0.0,
+    "weft_shift_stage_cells": 1.0,
+    "total_steps": 100,
+    "total_step_limit": 100,
+    "protected_axis": "weft",
+    "basis": "exhaustive region audit: no shift guarantees both; weft max gap 41.09 > warp 34.64"
+  },
+  "checks": [
+    {
+      "check": "old_cells_all_supported",
+      "pass": true,
+      "detail": {
+        "warp_supported": 16,
+        "weft_supported": 16,
+        "warp_read": [
+          192,
+          128,
+          64,
+          128,
+          192,
+          128,
+          64,
+          128,
+          192,
+          128,
+          64,
+          128,
+          192,
+          128,
+          64,
+          128
+        ],
+        "weft_read": [
+          192,
+          148,
+          76,
+          76,
+          148,
+          192,
+          148,
+          76,
+          76,
+          148,
+          192,
+          148,
+          76,
+          76,
+          148,
+          192
+        ]
+      }
+    },
+    {
+      "check": "old_compatible_combos_all_four_alias_pairs",
+      "pass": true,
+      "detail": {
+        "compatible": [
+          {
+            "combo": "W1/F1",
+            "warp_freq": "1/16",
+            "weft_freq": "1/20"
+          },
+          {
+            "combo": "W1/F2",
+            "warp_freq": "1/16",
+            "weft_freq": "1/5"
+          },
+          {
+            "combo": "W2/F1",
+            "warp_freq": "3/16",
+            "weft_freq": "1/20"
+          },
+          {
+            "combo": "W2/F2",
+            "warp_freq": "3/16",
+            "weft_freq": "1/5"
+          }
+        ]
+      }
+    },
+    {
+      "check": "stage_ledger_matches_adopted_shift",
+      "pass": true,
+      "detail": {
+        "read_warp_steps": 0,
+        "adopted_warp_steps": 0,
+        "read_weft_steps": 100,
+        "adopted_weft_steps": 100,
+        "marker_supported": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "check": "return_first_cells_present_and_supported",
+      "pass": true,
+      "detail": {
+        "cw_warp": 195,
+        "cf_weft": 151,
+        "supported": [
+          true,
+          true
+        ]
+      }
+    }
+  ],
+  "old_compatible_combos": [
+    {
+      "combo": "W1/F1",
+      "warp_freq": "1/16",
+      "weft_freq": "1/20"
+    },
+    {
+      "combo": "W1/F2",
+      "warp_freq": "1/16",
+      "weft_freq": "1/5"
+    },
+    {
+      "combo": "W2/F1",
+      "warp_freq": "3/16",
+      "weft_freq": "1/20"
+    },
+    {
+      "combo": "W2/F2",
+      "warp_freq": "3/16",
+      "weft_freq": "1/5"
+    }
+  ],
+  "old_predictions": {
+    "W1/F1": {
+      "warp_pred": [
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128
+      ],
+      "weft_pred": [
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192
+      ],
+      "warp_match": true,
+      "weft_match": true
+    },
+    "W1/F2": {
+      "warp_pred": [
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128
+      ],
+      "weft_pred": [
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192
+      ],
+      "warp_match": true,
+      "weft_match": true
+    },
+    "W2/F1": {
+      "warp_pred": [
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128
+      ],
+      "weft_pred": [
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192
+      ],
+      "warp_match": true,
+      "weft_match": true
+    },
+    "W2/F2": {
+      "warp_pred": [
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128,
+        192,
+        128,
+        64,
+        128
+      ],
+      "weft_pred": [
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192,
+        148,
+        76,
+        76,
+        148,
+        192
+      ],
+      "warp_match": true,
+      "weft_match": true
+    }
+  },
+  "return_audit": {
+    "cw": 195,
+    "cf": 151,
+    "nw": 0,
+    "nf": 100,
+    "explanations": [
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": -6,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 9.0,
+        "residual_weft": 9.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": -5,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 8.0,
+        "residual_weft": 8.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": -4,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 7.0,
+        "residual_weft": 7.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": -3,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 6.0,
+        "residual_weft": 6.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": -2,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 5.0,
+        "residual_weft": 5.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": -1,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 4.0,
+        "residual_weft": 4.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 0,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 3.0,
+        "residual_weft": 3.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 1,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 2.0,
+        "residual_weft": 2.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 2,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 1.0,
+        "residual_weft": 1.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 3,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 0.0,
+        "residual_weft": 0.222912
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 4,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": -1.0,
+        "residual_weft": -0.777088
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 5,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": -2.0,
+        "residual_weft": -1.777088
+      },
+      {
+        "combo": "W1/F2",
+        "warp_freq": "1/16",
+        "weft_freq": "1/5",
+        "b": 6,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": -3.0,
+        "residual_weft": -2.777088
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": -6,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 9.0,
+        "residual_weft": 9.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": -5,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 8.0,
+        "residual_weft": 8.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": -4,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 7.0,
+        "residual_weft": 7.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": -3,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 6.0,
+        "residual_weft": 6.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": -2,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 5.0,
+        "residual_weft": 5.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": -1,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 4.0,
+        "residual_weft": 4.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 0,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 3.0,
+        "residual_weft": 3.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 1,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 2.0,
+        "residual_weft": 2.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 2,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 1.0,
+        "residual_weft": 1.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 3,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": 0.0,
+        "residual_weft": 0.222912
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 4,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": -1.0,
+        "residual_weft": -0.777088
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 5,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": -2.0,
+        "residual_weft": -1.777088
+      },
+      {
+        "combo": "W2/F2",
+        "warp_freq": "3/16",
+        "weft_freq": "1/5",
+        "b": 6,
+        "gw": 192.0,
+        "gf": 147.777088,
+        "residual_warp": -3.0,
+        "residual_weft": -2.777088
+      }
+    ],
+    "remaining": {
+      "warp_freqs": [
+        "1/16",
+        "3/16"
+      ],
+      "weft_freqs": [
+        "1/5"
+      ],
+      "b_values": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "combos": [
+        "W1/F2",
+        "W2/F2"
+      ],
+      "unique_warp": false,
+      "unique_weft": true
+    }
+  },
+  "return_audit_real_b": {
+    "feasible": [
+      {
+        "combo": "W1/F2",
+        "b_interval": [
+          -6.0,
+          6.0
+        ]
+      },
+      {
+        "combo": "W2/F2",
+        "b_interval": [
+          -6.0,
+          6.0
+        ]
+      }
+    ],
+    "combos": [
+      "W1/F2",
+      "W2/F2"
+    ]
+  },
+  "signoff": {
+    "warp": "PENDING",
+    "weft": "SIGN",
+    "warp_remaining_freqs": [
+      "1/16",
+      "3/16"
+    ],
+    "weft_remaining_freqs": [
+      "1/5"
+    ],
+    "shared_b_values": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rule": "sign an axis only with its own real read and one identical frequency in all remaining explanations"
+  },
+  "adopted_shift_guarantee": {
+    "matrix": [
+      [
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ],
+      [
+        true,
+        false,
+        true,
+        false
+      ],
+      [
+        false,
+        true,
+        false,
+        true
+      ]
+    ],
+    "both_guaranteed": false,
+    "warp_guaranteed": false,
+    "weft_guaranteed": true,
+    "warp_confusions": [
+      [
+        "W1/F1",
+        "W2/F1"
+      ],
+      [
+        "W1/F2",
+        "W2/F2"
+      ]
+    ],
+    "weft_confusions": []
+  },
+  "full_lattice_tally": {
+    "obs": 1800,
+    "weft_unique": 1800,
+    "warp_unique": 0,
+    "both_unique": 0
+  },
+  "disposition": "SIGN_WEFT_ONLY"
+}

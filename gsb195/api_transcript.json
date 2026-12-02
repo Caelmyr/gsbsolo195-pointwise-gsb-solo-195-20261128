@@ -1,0 +1,4714 @@
+[
+  {
+    "step": "POST /api/workspaces",
+    "request": {
+      "json": {
+        "title": "GSB-195-19 织片经/纬细纹频谱复查（同夹平移回扫）",
+        "location": "WeaveFolio 本机工作台 / 练习 64x64 灰码卡；本班同一夹一次独立回扫"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "id": "295feb6181e34001833e2dc5878c1079",
+        "location": "WeaveFolio 本机工作台 / 练习 64x64 灰码卡；本班同一夹一次独立回扫",
+        "revision": 1,
+        "source": null,
+        "tags": [],
+        "title": "GSB-195-19 织片经/纬细纹频谱复查（同夹平移回扫）",
+        "updated_at": "2026-12-02T05:08:51+00:00"
+      }
+    }
+  },
+  {
+    "step": "POST /api/workspaces/295feb6181e34001833e2dc5878c1079/captures (multipart)",
+    "request": {
+      "fields": {
+        "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）",
+        "captured_at": "2026-12-02T05:10:00+00:00",
+        "instrument": "WeaveFolio 台尺读头（旧扫，取样间距4台尺格，未偏移）",
+        "orientation": "upright",
+        "light_mode": "reflected",
+        "specimen_kind": "fabric-stock",
+        "specimen_part": "woven-field",
+        "mm_per_pixel": "0.1",
+        "notes": "样卡：经向自(16,8)向右16格、纬向自(8,16)向下16格；第j格s=4j。固定导纹窗(17,18)-(51,51)。独立支持罩 support_mask.png。"
+      },
+      "files": {
+        "photo": "/workspace/gsb195/fixtures/old_scan.png",
+        "support": "/workspace/gsb195/fixtures/support_mask.png"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "frame_hash": "643a4537a90486d633e6f9245950b1896a5523bb113449f8eb60d9af8cf58bf5",
+        "has_colour": true,
+        "height": 64,
+        "id": "3ab01f82af844b87a53e11ddc522382d",
+        "measurement": {
+          "captured_at": "2026-12-02T05:10:00+00:00",
+          "instrument": "WeaveFolio 台尺读头（旧扫，取样间距4台尺格，未偏移）",
+          "light_mode": "reflected",
+          "mm_per_pixel": 0.1,
+          "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）",
+          "notes": "样卡：经向自(16,8)向右16格、纬向自(8,16)向下16格；第j格s=4j。固定导纹窗(17,18)-(51,51)。独立支持罩 support_mask.png。",
+          "orientation": "upright",
+          "specimen_kind": "fabric-stock",
+          "specimen_part": "woven-field",
+          "synthetic": false
+        },
+        "valid_count": 4064,
+        "valid_fraction": 0.99219,
+        "width": 64,
+        "workspace_id": "295feb6181e34001833e2dc5878c1079"
+      }
+    }
+  },
+  {
+    "step": "POST /api/workspaces/295feb6181e34001833e2dc5878c1079/captures (multipart)",
+    "request": {
+      "fields": {
+        "name": "独立普通回照 · 同织片同夹平移后（护罩仅开两首格）",
+        "captured_at": "2026-12-02T05:40:00+00:00",
+        "instrument": "WeaveFolio 新机头背光（全帧共用灰码偏移b）",
+        "orientation": "upright",
+        "light_mode": "reflected",
+        "specimen_kind": "fabric-stock",
+        "specimen_part": "woven-field",
+        "mm_per_pixel": "0.1",
+        "notes": "采用台位：经0步(0.01格/步)、纬100步；台位码读于(4,4)/(8,4)；两首格读于(16,8)/(8,16)；沿用原支持罩。"
+      },
+      "files": {
+        "photo": "/workspace/gsb195/fixtures/return_scan.png",
+        "support": "/workspace/gsb195/fixtures/support_mask.png"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "frame_hash": "94be27547286d014d4a44fc9adc5fda00574f73bc3a02acf72387d0e79bdacd9",
+        "has_colour": true,
+        "height": 64,
+        "id": "d2704c70fee44be18432dd14fa1eaa21",
+        "measurement": {
+          "captured_at": "2026-12-02T05:40:00+00:00",
+          "instrument": "WeaveFolio 新机头背光（全帧共用灰码偏移b）",
+          "light_mode": "reflected",
+          "mm_per_pixel": 0.1,
+          "name": "独立普通回照 · 同织片同夹平移后（护罩仅开两首格）",
+          "notes": "采用台位：经0步(0.01格/步)、纬100步；台位码读于(4,4)/(8,4)；两首格读于(16,8)/(8,16)；沿用原支持罩。",
+          "orientation": "upright",
+          "specimen_kind": "fabric-stock",
+          "specimen_part": "woven-field",
+          "synthetic": false
+        },
+        "valid_count": 4064,
+        "valid_fraction": 0.99219,
+        "width": 64,
+        "workspace_id": "295feb6181e34001833e2dc5878c1079"
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/3ab01f82af844b87a53e11ddc522382d/read?x=16&y=8&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          192,
+          192,
+          192
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          77.704,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          192.0,
+          192.0,
+          192.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 16,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/3ab01f82af844b87a53e11ddc522382d/read?x=31&y=8&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          128,
+          128,
+          128
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          53.585,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          128.0,
+          128.0,
+          128.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 31,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/3ab01f82af844b87a53e11ddc522382d/read?x=8&y=16&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          192,
+          192,
+          192
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          77.704,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          192.0,
+          192.0,
+          192.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 8,
+        "y": 16
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/3ab01f82af844b87a53e11ddc522382d/read?x=8&y=31&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          192,
+          192,
+          192
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          77.704,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          192.0,
+          192.0,
+          192.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 8,
+        "y": 31
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/3ab01f82af844b87a53e11ddc522382d/read?x=34&y=34&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          137,
+          137,
+          137
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          57.091,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          137.0,
+          137.0,
+          137.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 34,
+        "y": 34
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/d2704c70fee44be18432dd14fa1eaa21/read?x=4&y=4&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          0,
+          0,
+          0
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_rgb": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 4,
+        "y": 4
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/d2704c70fee44be18432dd14fa1eaa21/read?x=8&y=4&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          100,
+          100,
+          100
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          42.375,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          100.0,
+          100.0,
+          100.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 8,
+        "y": 4
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/d2704c70fee44be18432dd14fa1eaa21/read?x=16&y=8&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          195,
+          195,
+          195
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          78.794,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          195.0,
+          195.0,
+          195.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 16,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/d2704c70fee44be18432dd14fa1eaa21/read?x=8&y=16&radius=0",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "aperture_radius": 0,
+        "centre_rgb": [
+          151,
+          151,
+          151
+        ],
+        "mad_lab": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "median_lab": [
+          62.463,
+          -0.0,
+          0.0
+        ],
+        "median_rgb": [
+          151.0,
+          151.0,
+          151.0
+        ],
+        "requested": 1,
+        "valid": 1,
+        "x": 8,
+        "y": 16
+      }
+    }
+  },
+  {
+    "step": "POST /api/workspaces/295feb6181e34001833e2dc5878c1079/measure",
+    "request": {
+      "json": {
+        "operation": "spectrum",
+        "captures": [
+          "3ab01f82af844b87a53e11ddc522382d"
+        ],
+        "params": {
+          "points": [
+            [
+              17,
+              18
+            ],
+            [
+              51,
+              18
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              17,
+              51
+            ]
+          ],
+          "minimum_cycle_pixels": 4,
+          "maximum_cycle_pixels": 50,
+          "gsb195_commitment": {
+            "task": "gsb_solo_195_19",
+            "adopted_shift_steps": {
+              "warp_nw": 0,
+              "weft_nf": 100
+            },
+            "step_unit_stage_cell": 0.01,
+            "shift_stage_cells": {
+              "warp_s": 0.0,
+              "weft_s": 1.0
+            },
+            "total_steps": 100,
+            "total_limit_steps": 100,
+            "protected_axis": "weft",
+            "warp_candidates_cycles_per_stage_cell": [
+              "1/16",
+              "3/16"
+            ],
+            "weft_candidates_cycles_per_stage_cell": [
+              "1/20",
+              "1/5"
+            ],
+            "shared_b_range": [
+              -6,
+              6
+            ],
+            "residual_band": [
+              -10,
+              10
+            ],
+            "old_compatible_combos": [
+              "经1/16·纬1/20",
+              "经1/16·纬1/5",
+              "经3/16·纬1/20",
+              "经3/16·纬1/5"
+            ],
+            "verdict_file": "/workspace/gsb195/verdict.json",
+            "note": "No legal move guarantees both axes; full budget protects weft (gap 41.09)."
+          }
+        },
+        "save": false
+      }
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "operation": "spectrum",
+        "params": {
+          "gsb195_commitment": {
+            "adopted_shift_steps": {
+              "warp_nw": 0,
+              "weft_nf": 100
+            },
+            "note": "No legal move guarantees both axes; full budget protects weft (gap 41.09).",
+            "old_compatible_combos": [
+              "经1/16·纬1/20",
+              "经1/16·纬1/5",
+              "经3/16·纬1/20",
+              "经3/16·纬1/5"
+            ],
+            "protected_axis": "weft",
+            "residual_band": [
+              -10,
+              10
+            ],
+            "shared_b_range": [
+              -6,
+              6
+            ],
+            "shift_stage_cells": {
+              "warp_s": 0.0,
+              "weft_s": 1.0
+            },
+            "step_unit_stage_cell": 0.01,
+            "task": "gsb_solo_195_19",
+            "total_limit_steps": 100,
+            "total_steps": 100,
+            "verdict_file": "/workspace/gsb195/verdict.json",
+            "warp_candidates_cycles_per_stage_cell": [
+              "1/16",
+              "3/16"
+            ],
+            "weft_candidates_cycles_per_stage_cell": [
+              "1/20",
+              "1/5"
+            ]
+          },
+          "maximum_cycle_pixels": 50,
+          "minimum_cycle_pixels": 4,
+          "points": [
+            [
+              17,
+              18
+            ],
+            [
+              51,
+              18
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              17,
+              51
+            ]
+          ]
+        },
+        "report": {
+          "annotation": [
+            [
+              17.0,
+              18.0
+            ],
+            [
+              51.0,
+              18.0
+            ],
+            [
+              51.0,
+              51.0
+            ],
+            [
+              17.0,
+              51.0
+            ]
+          ],
+          "captures": [
+            {
+              "capture_time": "2026-12-02T05:10:00+00:00",
+              "id": "3ab01f82af844b87a53e11ddc522382d",
+              "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）"
+            }
+          ],
+          "default_layer": "selection",
+          "legend": "A detrended window gives candidate image spacings. Reported values use the imported pixel scale.",
+          "peaks": [
+            {
+              "cycles_per_pixel": 0.114286,
+              "direction_degrees": 90.0,
+              "fraction": 0.293192,
+              "period_mm": 0.875,
+              "period_pixels": 8.75
+            },
+            {
+              "cycles_per_pixel": 0.088235,
+              "direction_degrees": 0.0,
+              "fraction": 0.099659,
+              "period_mm": 1.1333,
+              "period_pixels": 11.333
+            },
+            {
+              "cycles_per_pixel": 0.228571,
+              "direction_degrees": 90.0,
+              "fraction": 0.002363,
+              "period_mm": 0.4375,
+              "period_pixels": 4.375
+            }
+          ],
+          "statistics": {
+            "dominant_direction_degrees": 90.0,
+            "dominant_period_mm": 0.875,
+            "supported_pixels": 1190,
+            "transform_energy": 1297.81892
+          },
+          "title": "Surface line texture spacing spectrum",
+          "unit": "linear luma",
+          "window": [
+            17,
+            18,
+            52,
+            52
+          ]
+        }
+      }
+    }
+  },
+  {
+    "step": "POST /api/workspaces/295feb6181e34001833e2dc5878c1079/measure",
+    "request": {
+      "json": {
+        "operation": "spectrum",
+        "captures": [
+          "3ab01f82af844b87a53e11ddc522382d"
+        ],
+        "params": {
+          "points": [
+            [
+              17,
+              18
+            ],
+            [
+              51,
+              18
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              17,
+              51
+            ]
+          ],
+          "minimum_cycle_pixels": 4,
+          "maximum_cycle_pixels": 50,
+          "gsb195_commitment": {
+            "task": "gsb_solo_195_19",
+            "adopted_shift_steps": {
+              "warp_nw": 0,
+              "weft_nf": 100
+            },
+            "step_unit_stage_cell": 0.01,
+            "shift_stage_cells": {
+              "warp_s": 0.0,
+              "weft_s": 1.0
+            },
+            "total_steps": 100,
+            "total_limit_steps": 100,
+            "protected_axis": "weft",
+            "warp_candidates_cycles_per_stage_cell": [
+              "1/16",
+              "3/16"
+            ],
+            "weft_candidates_cycles_per_stage_cell": [
+              "1/20",
+              "1/5"
+            ],
+            "shared_b_range": [
+              -6,
+              6
+            ],
+            "residual_band": [
+              -10,
+              10
+            ],
+            "old_compatible_combos": [
+              "经1/16·纬1/20",
+              "经1/16·纬1/5",
+              "经3/16·纬1/20",
+              "经3/16·纬1/5"
+            ],
+            "verdict_file": "/workspace/gsb195/verdict.json",
+            "note": "No legal move guarantees both axes; full budget protects weft (gap 41.09)."
+          }
+        },
+        "save": true
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "array_hash": "236068d704190c8c830ce2ddd32ee5f08e317d0d820a1502ae85b144e183fe68",
+        "captures": [
+          "3ab01f82af844b87a53e11ddc522382d"
+        ],
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "fingerprint": "12ab9853e3a0787c8e93989838220681cfe1cc91183d548e9257c47dfdf0c674",
+        "id": "80442228577643ac8764b73469cab846",
+        "operation": "spectrum",
+        "params": {
+          "gsb195_commitment": {
+            "adopted_shift_steps": {
+              "warp_nw": 0,
+              "weft_nf": 100
+            },
+            "note": "No legal move guarantees both axes; full budget protects weft (gap 41.09).",
+            "old_compatible_combos": [
+              "经1/16·纬1/20",
+              "经1/16·纬1/5",
+              "经3/16·纬1/20",
+              "经3/16·纬1/5"
+            ],
+            "protected_axis": "weft",
+            "residual_band": [
+              -10,
+              10
+            ],
+            "shared_b_range": [
+              -6,
+              6
+            ],
+            "shift_stage_cells": {
+              "warp_s": 0.0,
+              "weft_s": 1.0
+            },
+            "step_unit_stage_cell": 0.01,
+            "task": "gsb_solo_195_19",
+            "total_limit_steps": 100,
+            "total_steps": 100,
+            "verdict_file": "/workspace/gsb195/verdict.json",
+            "warp_candidates_cycles_per_stage_cell": [
+              "1/16",
+              "3/16"
+            ],
+            "weft_candidates_cycles_per_stage_cell": [
+              "1/20",
+              "1/5"
+            ]
+          },
+          "maximum_cycle_pixels": 50,
+          "minimum_cycle_pixels": 4,
+          "points": [
+            [
+              17,
+              18
+            ],
+            [
+              51,
+              18
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              17,
+              51
+            ]
+          ]
+        },
+        "report": {
+          "annotation": [
+            [
+              17.0,
+              18.0
+            ],
+            [
+              51.0,
+              18.0
+            ],
+            [
+              51.0,
+              51.0
+            ],
+            [
+              17.0,
+              51.0
+            ]
+          ],
+          "captures": [
+            {
+              "capture_time": "2026-12-02T05:10:00+00:00",
+              "id": "3ab01f82af844b87a53e11ddc522382d",
+              "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）"
+            }
+          ],
+          "default_layer": "selection",
+          "legend": "A detrended window gives candidate image spacings. Reported values use the imported pixel scale.",
+          "peaks": [
+            {
+              "cycles_per_pixel": 0.114286,
+              "direction_degrees": 90.0,
+              "fraction": 0.293192,
+              "period_mm": 0.875,
+              "period_pixels": 8.75
+            },
+            {
+              "cycles_per_pixel": 0.088235,
+              "direction_degrees": 0.0,
+              "fraction": 0.099659,
+              "period_mm": 1.1333,
+              "period_pixels": 11.333
+            },
+            {
+              "cycles_per_pixel": 0.228571,
+              "direction_degrees": 90.0,
+              "fraction": 0.002363,
+              "period_mm": 0.4375,
+              "period_pixels": 4.375
+            }
+          ],
+          "statistics": {
+            "dominant_direction_degrees": 90.0,
+            "dominant_period_mm": 0.875,
+            "supported_pixels": 1190,
+            "transform_energy": 1297.81892
+          },
+          "title": "Surface line texture spacing spectrum",
+          "unit": "linear luma",
+          "window": [
+            17,
+            18,
+            52,
+            52
+          ]
+        },
+        "source": [
+          {
+            "frame_hash": "643a4537a90486d633e6f9245950b1896a5523bb113449f8eb60d9af8cf58bf5",
+            "id": "3ab01f82af844b87a53e11ddc522382d",
+            "measurement_hash": "93808314500aa78715666426785fa2d71c6d9e8a6a700931bc15540a06d2267c"
+          }
+        ],
+        "title": "Surface line texture spacing spectrum",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079"
+      }
+    }
+  },
+  {
+    "step": "POST /api/results/80442228577643ac8764b73469cab846/reproduce",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "compared_planes": [
+          {
+            "match": true,
+            "plane": "main",
+            "size": [
+              64,
+              64
+            ]
+          },
+          {
+            "match": true,
+            "plane": "selection",
+            "size": [
+              64,
+              64
+            ]
+          },
+          {
+            "match": true,
+            "plane": "support",
+            "size": [
+              64,
+              64
+            ]
+          }
+        ],
+        "current_report_hash": "1b379bbcc47a5ebc01f67a80bb31b29539f98512955c70535312a5dc6f0c510d",
+        "match": true,
+        "report_match": true,
+        "stored_report_hash": "1b379bbcc47a5ebc01f67a80bb31b29539f98512955c70535312a5dc6f0c510d"
+      }
+    }
+  },
+  {
+    "step": "GET /api/results/80442228577643ac8764b73469cab846",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "array_hash": "236068d704190c8c830ce2ddd32ee5f08e317d0d820a1502ae85b144e183fe68",
+        "captures": [
+          "3ab01f82af844b87a53e11ddc522382d"
+        ],
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "fingerprint": "12ab9853e3a0787c8e93989838220681cfe1cc91183d548e9257c47dfdf0c674",
+        "id": "80442228577643ac8764b73469cab846",
+        "operation": "spectrum",
+        "params": {
+          "gsb195_commitment": {
+            "adopted_shift_steps": {
+              "warp_nw": 0,
+              "weft_nf": 100
+            },
+            "note": "No legal move guarantees both axes; full budget protects weft (gap 41.09).",
+            "old_compatible_combos": [
+              "经1/16·纬1/20",
+              "经1/16·纬1/5",
+              "经3/16·纬1/20",
+              "经3/16·纬1/5"
+            ],
+            "protected_axis": "weft",
+            "residual_band": [
+              -10,
+              10
+            ],
+            "shared_b_range": [
+              -6,
+              6
+            ],
+            "shift_stage_cells": {
+              "warp_s": 0.0,
+              "weft_s": 1.0
+            },
+            "step_unit_stage_cell": 0.01,
+            "task": "gsb_solo_195_19",
+            "total_limit_steps": 100,
+            "total_steps": 100,
+            "verdict_file": "/workspace/gsb195/verdict.json",
+            "warp_candidates_cycles_per_stage_cell": [
+              "1/16",
+              "3/16"
+            ],
+            "weft_candidates_cycles_per_stage_cell": [
+              "1/20",
+              "1/5"
+            ]
+          },
+          "maximum_cycle_pixels": 50,
+          "minimum_cycle_pixels": 4,
+          "points": [
+            [
+              17,
+              18
+            ],
+            [
+              51,
+              18
+            ],
+            [
+              51,
+              51
+            ],
+            [
+              17,
+              51
+            ]
+          ]
+        },
+        "report": {
+          "annotation": [
+            [
+              17.0,
+              18.0
+            ],
+            [
+              51.0,
+              18.0
+            ],
+            [
+              51.0,
+              51.0
+            ],
+            [
+              17.0,
+              51.0
+            ]
+          ],
+          "captures": [
+            {
+              "capture_time": "2026-12-02T05:10:00+00:00",
+              "id": "3ab01f82af844b87a53e11ddc522382d",
+              "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）"
+            }
+          ],
+          "default_layer": "selection",
+          "legend": "A detrended window gives candidate image spacings. Reported values use the imported pixel scale.",
+          "peaks": [
+            {
+              "cycles_per_pixel": 0.114286,
+              "direction_degrees": 90.0,
+              "fraction": 0.293192,
+              "period_mm": 0.875,
+              "period_pixels": 8.75
+            },
+            {
+              "cycles_per_pixel": 0.088235,
+              "direction_degrees": 0.0,
+              "fraction": 0.099659,
+              "period_mm": 1.1333,
+              "period_pixels": 11.333
+            },
+            {
+              "cycles_per_pixel": 0.228571,
+              "direction_degrees": 90.0,
+              "fraction": 0.002363,
+              "period_mm": 0.4375,
+              "period_pixels": 4.375
+            }
+          ],
+          "statistics": {
+            "dominant_direction_degrees": 90.0,
+            "dominant_period_mm": 0.875,
+            "supported_pixels": 1190,
+            "transform_energy": 1297.81892
+          },
+          "title": "Surface line texture spacing spectrum",
+          "unit": "linear luma",
+          "window": [
+            17,
+            18,
+            52,
+            52
+          ]
+        },
+        "restore_receipt": null,
+        "review": {
+          "decision": null,
+          "eligibility": {
+            "eligible": true,
+            "evidence_revision": "12ab9853e3a0787c8e93989838220681cfe1cc91183d548e9257c47dfdf0c674",
+            "reason": "This saved finding has enough original evidence to be accepted."
+          },
+          "history": []
+        },
+        "source": [
+          {
+            "frame_hash": "643a4537a90486d633e6f9245950b1896a5523bb113449f8eb60d9af8cf58bf5",
+            "id": "3ab01f82af844b87a53e11ddc522382d",
+            "measurement_hash": "93808314500aa78715666426785fa2d71c6d9e8a6a700931bc15540a06d2267c"
+          }
+        ],
+        "tables": [
+          "statistics",
+          "captures",
+          "peaks"
+        ],
+        "title": "Surface line texture spacing spectrum",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079"
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=0 s=0",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "x": 16,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "2559f4351de0440f907fb242583ff114",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 16,
+          "y": 8
+        },
+        "title": "旧经格 j=0 s=0",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 16,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=1 s=4",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 17,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "c719da7998a743539b0c74bf08ba7a5e",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 17,
+          "y": 8
+        },
+        "title": "旧经格 j=1 s=4",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 17,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=2 s=8",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "x": 18,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "102ec29add8e416a9d6175477fb873c7",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            64,
+            64,
+            64
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            27.093,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            64.0,
+            64.0,
+            64.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 18,
+          "y": 8
+        },
+        "title": "旧经格 j=2 s=8",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 18,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=3 s=12",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 19,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "0fdaab63962a4beda67586e8e36a9b76",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 19,
+          "y": 8
+        },
+        "title": "旧经格 j=3 s=12",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 19,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=4 s=16",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "x": 20,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "ac4d55c69a4c4e6bb9ccecd9a79bd96a",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 20,
+          "y": 8
+        },
+        "title": "旧经格 j=4 s=16",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 20,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=5 s=20",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 21,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "ecde8339311a4cee89c6681ec515725f",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 21,
+          "y": 8
+        },
+        "title": "旧经格 j=5 s=20",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 21,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=6 s=24",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "x": 22,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "4decfe4282614cd5aeb5d1223d9d4557",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            64,
+            64,
+            64
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            27.093,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            64.0,
+            64.0,
+            64.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 22,
+          "y": 8
+        },
+        "title": "旧经格 j=6 s=24",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 22,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=7 s=28",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 23,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "2fb031a51b9342c8a2cef2a38909cd7e",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 23,
+          "y": 8
+        },
+        "title": "旧经格 j=7 s=28",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 23,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=8 s=32",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "x": 24,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "fb3c8a2543d347d29ca5595f068a390a",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 24,
+          "y": 8
+        },
+        "title": "旧经格 j=8 s=32",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 24,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=9 s=36",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 25,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "84626f6f8f3646f3b81fe779c9804d6d",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 25,
+          "y": 8
+        },
+        "title": "旧经格 j=9 s=36",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 25,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=10 s=40",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "x": 26,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "bd8a387d87d64bd6aac9a659745ef44d",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            64,
+            64,
+            64
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            27.093,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            64.0,
+            64.0,
+            64.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 26,
+          "y": 8
+        },
+        "title": "旧经格 j=10 s=40",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 26,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=11 s=44",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 27,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "a4f1a81ae91b45b8ac06394620eeb931",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 27,
+          "y": 8
+        },
+        "title": "旧经格 j=11 s=44",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 27,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=12 s=48",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "x": 28,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "937b1bb455674828836e1e1c8c8a58e7",
+        "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 28,
+          "y": 8
+        },
+        "title": "旧经格 j=12 s=48",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 28,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=13 s=52",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 29,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "3c684aa5884345ee8bae7a35f5cbbc71",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 29,
+          "y": 8
+        },
+        "title": "旧经格 j=13 s=52",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 29,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=14 s=56",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "x": 30,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "f9d44f1d470042a9a18e71a658fdcf8e",
+        "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            64,
+            64,
+            64
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            27.093,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            64.0,
+            64.0,
+            64.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 30,
+          "y": 8
+        },
+        "title": "旧经格 j=14 s=56",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 30,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧经格 j=15 s=60",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "x": 31,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "66447cd5add34f88b6f781c63fdaa9af",
+        "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            128,
+            128,
+            128
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            53.585,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            128.0,
+            128.0,
+            128.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 31,
+          "y": 8
+        },
+        "title": "旧经格 j=15 s=60",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 31,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=0 s=0",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 16,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "6f8c06153b154039b92c8319f87fcf9c",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 16
+        },
+        "title": "旧纬格 j=0 s=0",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 16
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=1 s=4",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 17,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "0f78a3308a5e4660ae2a5af8e82c8f4a",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            148,
+            148,
+            148
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            61.32,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            148.0,
+            148.0,
+            148.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 17
+        },
+        "title": "旧纬格 j=1 s=4",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 17
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=2 s=8",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 18,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "e3fe3e58394d4c6ab546993b5e98830c",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            76,
+            76,
+            76
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            32.319,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            76.0,
+            76.0,
+            76.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 18
+        },
+        "title": "旧纬格 j=2 s=8",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 18
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=3 s=12",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 19,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "72246fa7e57c4bb5b1c9cad1d873b21a",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            76,
+            76,
+            76
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            32.319,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            76.0,
+            76.0,
+            76.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 19
+        },
+        "title": "旧纬格 j=3 s=12",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 19
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=4 s=16",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 20,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "3ee68cdfd5de4792ac3c5fc02071c232",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            148,
+            148,
+            148
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            61.32,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            148.0,
+            148.0,
+            148.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 20
+        },
+        "title": "旧纬格 j=4 s=16",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 20
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=5 s=20",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 21,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "0bf24fbf4cd140a28fd81fd0eeffc91d",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 21
+        },
+        "title": "旧纬格 j=5 s=20",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 21
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=6 s=24",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 22,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "fbbc34e53ca749a9909e78e4bef3bc29",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            148,
+            148,
+            148
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            61.32,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            148.0,
+            148.0,
+            148.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 22
+        },
+        "title": "旧纬格 j=6 s=24",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 22
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=7 s=28",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 23,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "52a618cd0523440c866ce96a57861e30",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            76,
+            76,
+            76
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            32.319,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            76.0,
+            76.0,
+            76.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 23
+        },
+        "title": "旧纬格 j=7 s=28",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 23
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=8 s=32",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 24,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "1f358d1903f0481da95b02e58f123f73",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            76,
+            76,
+            76
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            32.319,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            76.0,
+            76.0,
+            76.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 24
+        },
+        "title": "旧纬格 j=8 s=32",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 24
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=9 s=36",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 25,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "c551dc6e94fc4540bfc2c868494da0d8",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            148,
+            148,
+            148
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            61.32,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            148.0,
+            148.0,
+            148.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 25
+        },
+        "title": "旧纬格 j=9 s=36",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 25
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=10 s=40",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 26,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "b46059eaef69489eacd4bae7db5d12d7",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 26
+        },
+        "title": "旧纬格 j=10 s=40",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 26
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=11 s=44",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 27,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "7ca0f6753d934d5ab9b6bd2f2b069b3a",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            148,
+            148,
+            148
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            61.32,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            148.0,
+            148.0,
+            148.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 27
+        },
+        "title": "旧纬格 j=11 s=44",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 27
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=12 s=48",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 28,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:51+00:00",
+        "diameter": 0,
+        "id": "bbc00dd184a74101ab2ef3c0ca33d00f",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            76,
+            76,
+            76
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            32.319,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            76.0,
+            76.0,
+            76.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 28
+        },
+        "title": "旧纬格 j=12 s=48",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 28
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=13 s=52",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 29,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "04bef186cc914c7baf4dc4ff91776c1f",
+        "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            76,
+            76,
+            76
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            32.319,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            76.0,
+            76.0,
+            76.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 29
+        },
+        "title": "旧纬格 j=13 s=52",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 29
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=14 s=56",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 30,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "aad68b153d77423da57af688f9c821bc",
+        "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            148,
+            148,
+            148
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            61.32,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            148.0,
+            148.0,
+            148.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 30
+        },
+        "title": "旧纬格 j=14 s=56",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 30
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": {
+        "title": "旧纬格 j=15 s=60",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "x": 8,
+        "y": 31,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "4a1a164cc1c54e14a8cbcd06ab48fecb",
+        "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            192,
+            192,
+            192
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            77.704,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            192.0,
+            192.0,
+            192.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 31
+        },
+        "title": "旧纬格 j=15 s=60",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 31
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/d2704c70fee44be18432dd14fa1eaa21/spots",
+    "request": {
+      "json": {
+        "title": "回照台位码 (4,4)=经轴步数",
+        "notes": "读整码=0，与承诺经轴0步一致。",
+        "x": 4,
+        "y": 4,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "2e01226478214746abe50dce5638c5bf",
+        "notes": "读整码=0，与承诺经轴0步一致。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            0,
+            0,
+            0
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_rgb": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 4,
+          "y": 4
+        },
+        "title": "回照台位码 (4,4)=经轴步数",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 4,
+        "y": 4
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/d2704c70fee44be18432dd14fa1eaa21/spots",
+    "request": {
+      "json": {
+        "title": "回照台位码 (8,4)=纬轴步数",
+        "notes": "读整码=100，与承诺纬轴100步一致。",
+        "x": 8,
+        "y": 4,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "0b0a1771ff2d4de7b701b35ded0d5f2f",
+        "notes": "读整码=100，与承诺纬轴100步一致。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            100,
+            100,
+            100
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            42.375,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            100.0,
+            100.0,
+            100.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 4
+        },
+        "title": "回照台位码 (8,4)=纬轴步数",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 4
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/d2704c70fee44be18432dd14fa1eaa21/spots",
+    "request": {
+      "json": {
+        "title": "回照经首格 (16,8)",
+        "notes": "实码=195；s_w=0.00，经两候选曲线均为192；共用b下经频率仍有1/16与3/16两解→待核。",
+        "x": 16,
+        "y": 8,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "a91a38a72447463e91d345611afdbaf8",
+        "notes": "实码=195；s_w=0.00，经两候选曲线均为192；共用b下经频率仍有1/16与3/16两解→待核。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            195,
+            195,
+            195
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            78.794,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            195.0,
+            195.0,
+            195.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 16,
+          "y": 8
+        },
+        "title": "回照经首格 (16,8)",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 16,
+        "y": 8
+      }
+    }
+  },
+  {
+    "step": "POST /api/captures/d2704c70fee44be18432dd14fa1eaa21/spots",
+    "request": {
+      "json": {
+        "title": "回照纬首格 (8,16)",
+        "notes": "实码=151；s_f=1.00；全部合规解释仅剩纬频1/5（W1/F2,W2/F2）→纬轴签。",
+        "x": 8,
+        "y": 16,
+        "radius": 0
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+        "created_at": "2026-12-02T05:08:52+00:00",
+        "diameter": 0,
+        "id": "d28848fc20284a05aa7cbf0e61ab1d83",
+        "notes": "实码=151；s_f=1.00；全部合规解释仅剩纬频1/5（W1/F2,W2/F2）→纬轴签。",
+        "observed": {
+          "aperture_radius": 0,
+          "centre_rgb": [
+            151,
+            151,
+            151
+          ],
+          "mad_lab": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "median_lab": [
+            62.463,
+            -0.0,
+            0.0
+          ],
+          "median_rgb": [
+            151.0,
+            151.0,
+            151.0
+          ],
+          "requested": 1,
+          "valid": 1,
+          "x": 8,
+          "y": 16
+        },
+        "title": "回照纬首格 (8,16)",
+        "workspace_id": "295feb6181e34001833e2dc5878c1079",
+        "x": 8,
+        "y": 16
+      }
+    }
+  },
+  {
+    "step": "POST /api/results/80442228577643ac8764b73469cab846/review",
+    "request": {
+      "json": {
+        "status": "verified",
+        "revision": 0,
+        "reviewer": "GSB195-19 当班复核",
+        "note": "固定导纹窗(17,18)-(51,51)频谱为独立参考，与两条导纱无共同刻相，不替代导纱实读；本finding参数内附本次承诺移量 经0步/纬100步(0.00/1.00台尺格,合计100)。回照台位(4,4)=0、(8,4)=100与采用台位相符；两首格(16,8)=195、(8,16)=151经同一b(-6..6)与±10核：纬轴在所有剩余解释中唯一=1/5，签；经轴在s=0两候选同值，仍有1/16与3/16两解，待核。全格核验见 gsb195/verdict.json。"
+      }
+    },
+    "response": {
+      "status": 201,
+      "body": {
+        "eligibility": {
+          "eligible": true,
+          "evidence_revision": "12ab9853e3a0787c8e93989838220681cfe1cc91183d548e9257c47dfdf0c674",
+          "reason": "This saved finding has enough original evidence to be accepted."
+        },
+        "record": {
+          "id": "db3427b1a97c43c795988df462962a07",
+          "note": "固定导纹窗(17,18)-(51,51)频谱为独立参考，与两条导纱无共同刻相，不替代导纱实读；本finding参数内附本次承诺移量 经0步/纬100步(0.00/1.00台尺格,合计100)。回照台位(4,4)=0、(8,4)=100与采用台位相符；两首格(16,8)=195、(8,16)=151经同一b(-6..6)与±10核：纬轴在所有剩余解释中唯一=1/5，签；经轴在s=0两候选同值，仍有1/16与3/16两解，待核。全格核验见 gsb195/verdict.json。",
+          "previous": null,
+          "recorded_at": "2026-12-02T05:08:52+00:00",
+          "result_id": "80442228577643ac8764b73469cab846",
+          "reviewer": "GSB195-19 当班复核",
+          "revision": 1,
+          "status": "verified"
+        }
+      }
+    }
+  },
+  {
+    "step": "GET /api/workspaces/295feb6181e34001833e2dc5878c1079",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "captures": [
+          {
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "frame_hash": "643a4537a90486d633e6f9245950b1896a5523bb113449f8eb60d9af8cf58bf5",
+            "has_colour": true,
+            "height": 64,
+            "id": "3ab01f82af844b87a53e11ddc522382d",
+            "measurement": {
+              "captured_at": "2026-12-02T05:10:00+00:00",
+              "instrument": "WeaveFolio 台尺读头（旧扫，取样间距4台尺格，未偏移）",
+              "light_mode": "reflected",
+              "mm_per_pixel": 0.1,
+              "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）",
+              "notes": "样卡：经向自(16,8)向右16格、纬向自(8,16)向下16格；第j格s=4j。固定导纹窗(17,18)-(51,51)。独立支持罩 support_mask.png。",
+              "orientation": "upright",
+              "specimen_kind": "fabric-stock",
+              "specimen_part": "woven-field",
+              "synthetic": false
+            },
+            "valid_count": 4064,
+            "valid_fraction": 0.99219,
+            "width": 64,
+            "workspace_id": "295feb6181e34001833e2dc5878c1079"
+          },
+          {
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "frame_hash": "94be27547286d014d4a44fc9adc5fda00574f73bc3a02acf72387d0e79bdacd9",
+            "has_colour": true,
+            "height": 64,
+            "id": "d2704c70fee44be18432dd14fa1eaa21",
+            "measurement": {
+              "captured_at": "2026-12-02T05:40:00+00:00",
+              "instrument": "WeaveFolio 新机头背光（全帧共用灰码偏移b）",
+              "light_mode": "reflected",
+              "mm_per_pixel": 0.1,
+              "name": "独立普通回照 · 同织片同夹平移后（护罩仅开两首格）",
+              "notes": "采用台位：经0步(0.01格/步)、纬100步；台位码读于(4,4)/(8,4)；两首格读于(16,8)/(8,16)；沿用原支持罩。",
+              "orientation": "upright",
+              "specimen_kind": "fabric-stock",
+              "specimen_part": "woven-field",
+              "synthetic": false
+            },
+            "valid_count": 4064,
+            "valid_fraction": 0.99219,
+            "width": 64,
+            "workspace_id": "295feb6181e34001833e2dc5878c1079"
+          }
+        ],
+        "workspace": {
+          "created_at": "2026-12-02T05:08:51+00:00",
+          "id": "295feb6181e34001833e2dc5878c1079",
+          "location": "WeaveFolio 本机工作台 / 练习 64x64 灰码卡；本班同一夹一次独立回扫",
+          "revision": 1,
+          "source": null,
+          "tags": [],
+          "title": "GSB-195-19 织片经/纬细纹频谱复查（同夹平移回扫）",
+          "updated_at": "2026-12-02T05:08:51+00:00"
+        }
+      }
+    }
+  },
+  {
+    "step": "GET /api/workspaces/295feb6181e34001833e2dc5878c1079/findings?limit=24",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "count": 1,
+        "groups": [
+          "All",
+          "Frame mounting",
+          "Fabric stock",
+          "Inspection scan",
+          "Photometry",
+          "Repeat examination",
+          "Surface detail",
+          "Scale"
+        ],
+        "items": [
+          {
+            "cameras": [
+              "WeaveFolio 台尺读头（旧扫，取样间距4台尺格，未偏移）"
+            ],
+            "capture_count": 1,
+            "capture_names": [
+              "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）"
+            ],
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "first_capture": "2026-12-02T05:10:00+00:00",
+            "group": "Surface detail",
+            "id": "80442228577643ac8764b73469cab846",
+            "last_capture": "2026-12-02T05:10:00+00:00",
+            "operation": "spectrum",
+            "reading_summary": {
+              "dominant_direction_degrees": 90.0,
+              "dominant_period_mm": 0.875,
+              "supported_pixels": 1190,
+              "transform_energy": 1297.81892
+            },
+            "review_note": "固定导纹窗(17,18)-(51,51)频谱为独立参考，与两条导纱无共同刻相，不替代导纱实读；本finding参数内附本次承诺移量 经0步/纬100步(0.00/1.00台尺格,合计100)。回照台位(4,4)=0、(8,4)=100与采用台位相符；两首格(16,8)=195、(8,16)=151经同一b(-6..6)与±10核：纬轴在所有剩余解释中唯一=1/5，签；经轴在s=0两候选同值，仍有1/16与3/16两解，待核。全格核验见 gsb195/verdict.json。",
+            "reviewed_at": "2026-12-02T05:08:52+00:00",
+            "reviewer": "GSB195-19 当班复核",
+            "status": "verified",
+            "title": "Surface line texture spacing spectrum"
+          }
+        ],
+        "offset": 0,
+        "review_counts": {
+          "note": 0,
+          "retake": 0,
+          "unreviewed": 0,
+          "verified": 1
+        },
+        "review_options": [
+          "any",
+          "unreviewed",
+          "verified",
+          "retake",
+          "note"
+        ]
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/3ab01f82af844b87a53e11ddc522382d/spots",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "spots": [
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "04bef186cc914c7baf4dc4ff91776c1f",
+            "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                76,
+                76,
+                76
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                32.319,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                76.0,
+                76.0,
+                76.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 29
+            },
+            "title": "旧纬格 j=13 s=52",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 29
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "4a1a164cc1c54e14a8cbcd06ab48fecb",
+            "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 31
+            },
+            "title": "旧纬格 j=15 s=60",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 31
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "aad68b153d77423da57af688f9c821bc",
+            "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                148,
+                148,
+                148
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                61.32,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                148.0,
+                148.0,
+                148.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 30
+            },
+            "title": "旧纬格 j=14 s=56",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 30
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "0bf24fbf4cd140a28fd81fd0eeffc91d",
+            "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 21
+            },
+            "title": "旧纬格 j=5 s=20",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 21
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "0f78a3308a5e4660ae2a5af8e82c8f4a",
+            "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                148,
+                148,
+                148
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                61.32,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                148.0,
+                148.0,
+                148.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 17
+            },
+            "title": "旧纬格 j=1 s=4",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 17
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "0fdaab63962a4beda67586e8e36a9b76",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 19,
+              "y": 8
+            },
+            "title": "旧经格 j=3 s=12",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 19,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "102ec29add8e416a9d6175477fb873c7",
+            "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                64,
+                64,
+                64
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                27.093,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                64.0,
+                64.0,
+                64.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 18,
+              "y": 8
+            },
+            "title": "旧经格 j=2 s=8",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 18,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "1f358d1903f0481da95b02e58f123f73",
+            "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                76,
+                76,
+                76
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                32.319,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                76.0,
+                76.0,
+                76.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 24
+            },
+            "title": "旧纬格 j=8 s=32",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 24
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "2559f4351de0440f907fb242583ff114",
+            "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 16,
+              "y": 8
+            },
+            "title": "旧经格 j=0 s=0",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 16,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "2fb031a51b9342c8a2cef2a38909cd7e",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 23,
+              "y": 8
+            },
+            "title": "旧经格 j=7 s=28",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 23,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "3c684aa5884345ee8bae7a35f5cbbc71",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 29,
+              "y": 8
+            },
+            "title": "旧经格 j=13 s=52",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 29,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "3ee68cdfd5de4792ac3c5fc02071c232",
+            "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                148,
+                148,
+                148
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                61.32,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                148.0,
+                148.0,
+                148.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 20
+            },
+            "title": "旧纬格 j=4 s=16",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 20
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "4decfe4282614cd5aeb5d1223d9d4557",
+            "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                64,
+                64,
+                64
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                27.093,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                64.0,
+                64.0,
+                64.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 22,
+              "y": 8
+            },
+            "title": "旧经格 j=6 s=24",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 22,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "52a618cd0523440c866ce96a57861e30",
+            "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                76,
+                76,
+                76
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                32.319,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                76.0,
+                76.0,
+                76.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 23
+            },
+            "title": "旧纬格 j=7 s=28",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 23
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "66447cd5add34f88b6f781c63fdaa9af",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 31,
+              "y": 8
+            },
+            "title": "旧经格 j=15 s=60",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 31,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "6f8c06153b154039b92c8319f87fcf9c",
+            "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 16
+            },
+            "title": "旧纬格 j=0 s=0",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 16
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "72246fa7e57c4bb5b1c9cad1d873b21a",
+            "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                76,
+                76,
+                76
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                32.319,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                76.0,
+                76.0,
+                76.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 19
+            },
+            "title": "旧纬格 j=3 s=12",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 19
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "7ca0f6753d934d5ab9b6bd2f2b069b3a",
+            "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                148,
+                148,
+                148
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                61.32,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                148.0,
+                148.0,
+                148.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 27
+            },
+            "title": "旧纬格 j=11 s=44",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 27
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "84626f6f8f3646f3b81fe779c9804d6d",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 25,
+              "y": 8
+            },
+            "title": "旧经格 j=9 s=36",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 25,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "937b1bb455674828836e1e1c8c8a58e7",
+            "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 28,
+              "y": 8
+            },
+            "title": "旧经格 j=12 s=48",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 28,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "a4f1a81ae91b45b8ac06394620eeb931",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 27,
+              "y": 8
+            },
+            "title": "旧经格 j=11 s=44",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 27,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "ac4d55c69a4c4e6bb9ccecd9a79bd96a",
+            "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 20,
+              "y": 8
+            },
+            "title": "旧经格 j=4 s=16",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 20,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "b46059eaef69489eacd4bae7db5d12d7",
+            "notes": "纬向导纱旧格实码=192；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 26
+            },
+            "title": "旧纬格 j=10 s=40",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 26
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "bbc00dd184a74101ab2ef3c0ca33d00f",
+            "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                76,
+                76,
+                76
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                32.319,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                76.0,
+                76.0,
+                76.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 28
+            },
+            "title": "旧纬格 j=12 s=48",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 28
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "bd8a387d87d64bd6aac9a659745ef44d",
+            "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                64,
+                64,
+                64
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                27.093,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                64.0,
+                64.0,
+                64.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 26,
+              "y": 8
+            },
+            "title": "旧经格 j=10 s=40",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 26,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "c551dc6e94fc4540bfc2c868494da0d8",
+            "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                148,
+                148,
+                148
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                61.32,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                148.0,
+                148.0,
+                148.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 25
+            },
+            "title": "旧纬格 j=9 s=36",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 25
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "c719da7998a743539b0c74bf08ba7a5e",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 17,
+              "y": 8
+            },
+            "title": "旧经格 j=1 s=4",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 17,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "e3fe3e58394d4c6ab546993b5e98830c",
+            "notes": "纬向导纱旧格实码=76；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                76,
+                76,
+                76
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                32.319,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                76.0,
+                76.0,
+                76.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 18
+            },
+            "title": "旧纬格 j=2 s=8",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 18
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "ecde8339311a4cee89c6681ec515725f",
+            "notes": "经向导纱旧格实码=128；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                128,
+                128,
+                128
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                53.585,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                128.0,
+                128.0,
+                128.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 21,
+              "y": 8
+            },
+            "title": "旧经格 j=5 s=20",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 21,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "f9d44f1d470042a9a18e71a658fdcf8e",
+            "notes": "经向导纱旧格实码=64；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                64,
+                64,
+                64
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                27.093,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                64.0,
+                64.0,
+                64.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 30,
+              "y": 8
+            },
+            "title": "旧经格 j=14 s=56",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 30,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "fb3c8a2543d347d29ca5595f068a390a",
+            "notes": "经向导纱旧格实码=192；候选1/16与3/16在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                192,
+                192,
+                192
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                77.704,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                192.0,
+                192.0,
+                192.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 24,
+              "y": 8
+            },
+            "title": "旧经格 j=8 s=32",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 24,
+            "y": 8
+          },
+          {
+            "capture_id": "3ab01f82af844b87a53e11ddc522382d",
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "diameter": 0,
+            "id": "fbbc34e53ca749a9909e78e4bef3bc29",
+            "notes": "纬向导纱旧格实码=148；候选1/20与1/5在s=4j同码。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                148,
+                148,
+                148
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                61.32,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                148.0,
+                148.0,
+                148.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 22
+            },
+            "title": "旧纬格 j=6 s=24",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 22
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "GET /api/captures/d2704c70fee44be18432dd14fa1eaa21/spots",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "spots": [
+          {
+            "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "0b0a1771ff2d4de7b701b35ded0d5f2f",
+            "notes": "读整码=100，与承诺纬轴100步一致。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                100,
+                100,
+                100
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                42.375,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                100.0,
+                100.0,
+                100.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 4
+            },
+            "title": "回照台位码 (8,4)=纬轴步数",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 4
+          },
+          {
+            "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "2e01226478214746abe50dce5638c5bf",
+            "notes": "读整码=0，与承诺经轴0步一致。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                0,
+                0,
+                0
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_rgb": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 4,
+              "y": 4
+            },
+            "title": "回照台位码 (4,4)=经轴步数",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "a91a38a72447463e91d345611afdbaf8",
+            "notes": "实码=195；s_w=0.00，经两候选曲线均为192；共用b下经频率仍有1/16与3/16两解→待核。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                195,
+                195,
+                195
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                78.794,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                195.0,
+                195.0,
+                195.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 16,
+              "y": 8
+            },
+            "title": "回照经首格 (16,8)",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 16,
+            "y": 8
+          },
+          {
+            "capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+            "created_at": "2026-12-02T05:08:52+00:00",
+            "diameter": 0,
+            "id": "d28848fc20284a05aa7cbf0e61ab1d83",
+            "notes": "实码=151；s_f=1.00；全部合规解释仅剩纬频1/5（W1/F2,W2/F2）→纬轴签。",
+            "observed": {
+              "aperture_radius": 0,
+              "centre_rgb": [
+                151,
+                151,
+                151
+              ],
+              "mad_lab": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "median_lab": [
+                62.463,
+                -0.0,
+                0.0
+              ],
+              "median_rgb": [
+                151.0,
+                151.0,
+                151.0
+              ],
+              "requested": 1,
+              "valid": 1,
+              "x": 8,
+              "y": 16
+            },
+            "title": "回照纬首格 (8,16)",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079",
+            "x": 8,
+            "y": 16
+          }
+        ]
+      }
+    }
+  },
+  {
+    "step": "GET /api/workspaces/295feb6181e34001833e2dc5878c1079/results",
+    "request": {
+      "json": null
+    },
+    "response": {
+      "status": 200,
+      "body": {
+        "results": [
+          {
+            "array_hash": "236068d704190c8c830ce2ddd32ee5f08e317d0d820a1502ae85b144e183fe68",
+            "captures": [
+              "3ab01f82af844b87a53e11ddc522382d"
+            ],
+            "created_at": "2026-12-02T05:08:51+00:00",
+            "fingerprint": "12ab9853e3a0787c8e93989838220681cfe1cc91183d548e9257c47dfdf0c674",
+            "id": "80442228577643ac8764b73469cab846",
+            "operation": "spectrum",
+            "params": {
+              "gsb195_commitment": {
+                "adopted_shift_steps": {
+                  "warp_nw": 0,
+                  "weft_nf": 100
+                },
+                "note": "No legal move guarantees both axes; full budget protects weft (gap 41.09).",
+                "old_compatible_combos": [
+                  "经1/16·纬1/20",
+                  "经1/16·纬1/5",
+                  "经3/16·纬1/20",
+                  "经3/16·纬1/5"
+                ],
+                "protected_axis": "weft",
+                "residual_band": [
+                  -10,
+                  10
+                ],
+                "shared_b_range": [
+                  -6,
+                  6
+                ],
+                "shift_stage_cells": {
+                  "warp_s": 0.0,
+                  "weft_s": 1.0
+                },
+                "step_unit_stage_cell": 0.01,
+                "task": "gsb_solo_195_19",
+                "total_limit_steps": 100,
+                "total_steps": 100,
+                "verdict_file": "/workspace/gsb195/verdict.json",
+                "warp_candidates_cycles_per_stage_cell": [
+                  "1/16",
+                  "3/16"
+                ],
+                "weft_candidates_cycles_per_stage_cell": [
+                  "1/20",
+                  "1/5"
+                ]
+              },
+              "maximum_cycle_pixels": 50,
+              "minimum_cycle_pixels": 4,
+              "points": [
+                [
+                  17,
+                  18
+                ],
+                [
+                  51,
+                  18
+                ],
+                [
+                  51,
+                  51
+                ],
+                [
+                  17,
+                  51
+                ]
+              ]
+            },
+            "report": {
+              "annotation": [
+                [
+                  17.0,
+                  18.0
+                ],
+                [
+                  51.0,
+                  18.0
+                ],
+                [
+                  51.0,
+                  51.0
+                ],
+                [
+                  17.0,
+                  51.0
+                ]
+              ],
+              "captures": [
+                {
+                  "capture_time": "2026-12-02T05:10:00+00:00",
+                  "id": "3ab01f82af844b87a53e11ddc522382d",
+                  "name": "旧扫原图 · 织片两条导纱原码（64x64 同通道灰码）"
+                }
+              ],
+              "default_layer": "selection",
+              "legend": "A detrended window gives candidate image spacings. Reported values use the imported pixel scale.",
+              "peaks": [
+                {
+                  "cycles_per_pixel": 0.114286,
+                  "direction_degrees": 90.0,
+                  "fraction": 0.293192,
+                  "period_mm": 0.875,
+                  "period_pixels": 8.75
+                },
+                {
+                  "cycles_per_pixel": 0.088235,
+                  "direction_degrees": 0.0,
+                  "fraction": 0.099659,
+                  "period_mm": 1.1333,
+                  "period_pixels": 11.333
+                },
+                {
+                  "cycles_per_pixel": 0.228571,
+                  "direction_degrees": 90.0,
+                  "fraction": 0.002363,
+                  "period_mm": 0.4375,
+                  "period_pixels": 4.375
+                }
+              ],
+              "statistics": {
+                "dominant_direction_degrees": 90.0,
+                "dominant_period_mm": 0.875,
+                "supported_pixels": 1190,
+                "transform_energy": 1297.81892
+              },
+              "title": "Surface line texture spacing spectrum",
+              "unit": "linear luma",
+              "window": [
+                17,
+                18,
+                52,
+                52
+              ]
+            },
+            "review": {
+              "id": "db3427b1a97c43c795988df462962a07",
+              "note": "固定导纹窗(17,18)-(51,51)频谱为独立参考，与两条导纱无共同刻相，不替代导纱实读；本finding参数内附本次承诺移量 经0步/纬100步(0.00/1.00台尺格,合计100)。回照台位(4,4)=0、(8,4)=100与采用台位相符；两首格(16,8)=195、(8,16)=151经同一b(-6..6)与±10核：纬轴在所有剩余解释中唯一=1/5，签；经轴在s=0两候选同值，仍有1/16与3/16两解，待核。全格核验见 gsb195/verdict.json。",
+              "previous": null,
+              "recorded_at": "2026-12-02T05:08:52+00:00",
+              "result_id": "80442228577643ac8764b73469cab846",
+              "reviewer": "GSB195-19 当班复核",
+              "revision": 1,
+              "status": "verified"
+            },
+            "source": [
+              {
+                "frame_hash": "643a4537a90486d633e6f9245950b1896a5523bb113449f8eb60d9af8cf58bf5",
+                "id": "3ab01f82af844b87a53e11ddc522382d",
+                "measurement_hash": "93808314500aa78715666426785fa2d71c6d9e8a6a700931bc15540a06d2267c"
+              }
+            ],
+            "title": "Surface line texture spacing spectrum",
+            "workspace_id": "295feb6181e34001833e2dc5878c1079"
+          }
+        ]
+      }
+    }
+  }
+]

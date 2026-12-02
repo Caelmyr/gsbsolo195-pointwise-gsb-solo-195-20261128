@@ -1,0 +1,132 @@
+{
+  "workspace_id": "295feb6181e34001833e2dc5878c1079",
+  "old_capture_id": "3ab01f82af844b87a53e11ddc522382d",
+  "return_capture_id": "d2704c70fee44be18432dd14fa1eaa21",
+  "spectrum_result_id": "80442228577643ac8764b73469cab846",
+  "spot_count_total": 2,
+  "old_spot_count": 1,
+  "return_spot_count": 1,
+  "findings_count": 1,
+  "results_count": 1,
+  "reproduce_match": true,
+  "review_status": "verified",
+  "point_reads": {
+    "old": {
+      "warp_j0": {
+        "x": 16,
+        "y": 8,
+        "centre_rgb": [
+          192,
+          192,
+          192
+        ],
+        "valid": 1
+      },
+      "warp_j15": {
+        "x": 31,
+        "y": 8,
+        "centre_rgb": [
+          128,
+          128,
+          128
+        ],
+        "valid": 1
+      },
+      "weft_j0": {
+        "x": 8,
+        "y": 16,
+        "centre_rgb": [
+          192,
+          192,
+          192
+        ],
+        "valid": 1
+      },
+      "weft_j15": {
+        "x": 8,
+        "y": 31,
+        "centre_rgb": [
+          192,
+          192,
+          192
+        ],
+        "valid": 1
+      },
+      "window_sample": {
+        "x": 34,
+        "y": 34,
+        "centre_rgb": [
+          137,
+          137,
+          137
+        ],
+        "valid": 1
+      }
+    },
+    "return": {
+      "stage_warp_4_4": {
+        "x": 4,
+        "y": 4,
+        "centre_rgb": [
+          0,
+          0,
+          0
+        ],
+        "valid": 1
+      },
+      "stage_weft_8_4": {
+        "x": 8,
+        "y": 4,
+        "centre_rgb": [
+          100,
+          100,
+          100
+        ],
+        "valid": 1
+      },
+      "first_warp_16_8": {
+        "x": 16,
+        "y": 8,
+        "centre_rgb": [
+          195,
+          195,
+          195
+        ],
+        "valid": 1
+      },
+      "first_weft_8_16": {
+        "x": 8,
+        "y": 16,
+        "centre_rgb": [
+          151,
+          151,
+          151
+        ],
+        "valid": 1
+      }
+    }
+  },
+  "spectrum_peaks": [
+    {
+      "cycles_per_pixel": 0.114286,
+      "direction_degrees": 90.0,
+      "fraction": 0.293192,
+      "period_mm": 0.875,
+      "period_pixels": 8.75
+    },
+    {
+      "cycles_per_pixel": 0.088235,
+      "direction_degrees": 0.0,
+      "fraction": 0.099659,
+      "period_mm": 1.1333,
+      "period_pixels": 11.333
+    },
+    {
+      "cycles_per_pixel": 0.228571,
+      "direction_degrees": 90.0,
+      "fraction": 0.002363,
+      "period_mm": 0.4375,
+      "period_pixels": 4.375
+    }
+  ]
+}
